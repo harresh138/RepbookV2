@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ff">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="A private workout log that works offline.">
+  <title>RepBook2 — Workout Log</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true" data-icon="bolt"></span>
+        <strong>RepBook<i>2</i></strong>
+      </div>
+      <nav class="tabs" aria-label="Main navigation">
+        <a href="#routines" data-nav="routines"><span data-icon="weights"></span>Workout</a>
+        <a href="#history" data-nav="history"><span data-icon="history"></span>History</a>
+        <a href="#progress" data-nav="progress"><span data-icon="chart"></span>Progress</a>
+        <a href="#library" data-nav="library"><span data-icon="library"></span>Exercises</a>
+      </nav>
+      <button type="button" class="settings-link" data-action="settings"><span data-icon="settings"></span><span>Settings</span></button>
+    </aside>
+    <div class="workspace">
+      <div class="statusbar">
+        <span class="connection"><span></span><span id="connection">Preparing offline access</span></span>
+        <button type="button" class="icon-button mobile-settings" data-action="settings" aria-label="Settings" data-icon="settings"></button>
+      </div>
+      <div id="error" class="error-bar" role="alert" hidden></div>
+      <main id="main"><p class="loading">Opening your workout log…</p></main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>RepBook2 needs JavaScript to open and save your workout log.</noscript>
+</body>
+</html>
